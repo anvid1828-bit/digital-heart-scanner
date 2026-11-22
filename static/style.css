@@ -1,0 +1,257 @@
+
+/* =====================================
+   DIGITAL HEART SCANNER - UI THEME
+===================================== */
+
+:root {
+    --bg: #07111f;
+    --card: #101e30;
+    --card-light: #17283d;
+    --accent: #36e0c1;
+    --accent-blue: #56a8ff;
+    --text: #edf5ff;
+    --muted: #9aacc3;
+    --border: rgba(255, 255, 255, 0.09);
+    --danger: #ff6b7a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, #102b40, transparent 45%),
+        radial-gradient(circle at bottom right, #102b36, transparent 40%),
+        var(--bg);
+    color: var(--text);
+}
+
+.page {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+    padding: 32px 0 50px;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+header h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: var(--muted);
+}
+
+/* GENERAL CARDS */
+
+section,
+.card,
+.camera-container,
+form,
+.report,
+.signal-info {
+    background: rgba(16, 30, 48, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(12px);
+}
+
+h2,
+h3 {
+    margin-top: 0;
+}
+
+p,
+label {
+    line-height: 1.65;
+}
+
+/* BPM DISPLAY */
+
+#bpmValue {
+    font-size: clamp(48px, 8vw, 76px);
+    font-weight: 700;
+    color: var(--accent);
+    text-align: center;
+    margin: 15px 0;
+    text-shadow: 0 0 25px rgba(54, 224, 193, 0.18);
+}
+
+#bpmMessage {
+    color: var(--muted);
+    text-align: center;
+}
+
+/* CAMERA */
+
+.camera-container {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: #02070d;
+    width: 100%;
+}
+
+#cameraVideo {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 16px;
+    transform: scaleX(-1);
+}
+
+#faceOverlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: scaleX(-1);
+}
+
+.signal-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.signal-info p {
+    margin: 5px 0;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #36e0c1, #56a8ff);
+    color: #07111f;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    transform: none;
+}
+
+#stopBtn {
+    background: #273b50;
+    color: var(--text);
+}
+
+#resetBtn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+/* INPUTS */
+
+input,
+select {
+    max-width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #091626;
+    color: var(--text);
+    margin: 7px 0;
+}
+
+input[type="file"] {
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+/* CHART */
+
+canvas#signalChart {
+    width: 100% !important;
+    max-height: 380px;
+}
+
+#chartMessage,
+#cameraStatus,
+#uploadMessage,
+#status {
+    color: var(--muted);
+}
+
+/* REPORT */
+
+#report {
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .page {
+        width: 94%;
+        padding-top: 20px;
+    }
+
+    section,
+    .card,
+    form,
+    .report,
+    .signal-info {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    button {
+        width: 100%;
+        margin: 6px 0;
+    }
+
+    .signal-info {
+        display: block;
+    }
+
+    #cameraVideo {
+        max-height: 350px;
+    }
+}
