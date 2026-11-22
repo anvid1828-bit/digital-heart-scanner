@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Digital Heart Scanner</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<main class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="mark">♥</div>
+        <div>
+            <h1>Digital Heart Scanner</h1>
+            <p>Experimental signal monitoring dashboard</p>
+        </div>
+    </header>
+
+    <!-- SCANNER STATUS -->
+    <section class="panel scanner">
+        <div class="panel-top">
+            <div>
+                <h2>Scanner status</h2>
+                <p id="status">Checking website backend…</p>
+            </div>
+            <span id="backendBadge" class="badge">Connecting</span>
+        </div>
+
+        <div class="bpm">
+            <span id="bpmValue">--</span>
+            <small>BPM</small>
+        </div>
+
+        <p class="hint" id="bpmMessage">
+            Start the webcam to begin.
+        </p>
+
+        <div class="controls">
+            <button id="startBtn">Start Camera</button>
+            <button id="stopBtn" class="secondary" disabled>Stop Camera</button>
+            <button id="resetBtn">Scan Again</button>
+        </div>
+    </section>
+
+    <!-- WEBCAM SCANNER -->
+    <section class="panel">
+        <h2>Live camera scanner</h2>
+        <p class="hint">
+            Position your face in the camera frame and remain still in consistent lighting.
+        </p>
+
+        <div class="camera-container">
+         <video id="cameraVideo" autoplay muted playsinline></video>
+<canvas id="faceOverlay"></canvas>
+<canvas id="cameraCanvas" hidden></canvas>
+        </div>
+
+      <p id="cameraStatus" class="hint">
+    Camera is not started.
+</p>
+
+<div class="signal-info">
+    <p>Signal samples collected: <strong id="sampleCount">0</strong></p>
+    <p>Collection time: <strong id="collectionTime">0.0 s</strong></p>
+    <p>Signal status: <strong id="signalStatus">Waiting for camera</strong></p>
+</div>
+    </section>
+
+    <!-- CSV UPLOAD -->
+    <section class="panel">
+        <h2>Signal input</h2>
+        <p class="hint">
+            Upload a CSV signal dataset for offline testing.
+        </p>
+
+        <form id="uploadForm" enctype="multipart/form-data">
+            <label for="csvFile">Select CSV file</label>
+            <input type="file" id="csvFile" name="file" accept=".csv" required>
+
+            <label for="signalColumn">Signal column</label>
+            <select id="signalColumn" name="signal_column" required>
+                <option value="">Upload CSV first</option>
+            </select>
+
+            <label for="timeColumn">Time column (optional)</label>
+            <select id="timeColumn" name="time_column">
+                <option value="none">Use sampling rate instead</option>
+            </select>
+
+            <div id="samplingRateBox">
+                <label for="samplingRate">Sampling rate (Hz)</label>
+                <input
+                    type="number"
+                    id="samplingRate"
+                    name="sampling_rate"
+                    value="100"
+                    min="5"
+                    max="5000"
+                    step="1"
+                >
+            </div>
+
+            <button type="submit" id="processBtn">Process Signal</button>
+        </form>
+
+        <p id="uploadMessage" class="hint">No file uploaded yet.</p>
+    </section>
+
+    <!-- SIGNAL GRAPH -->
+    <section class="panel">
+        <h2>Signal visualization</h2>
+
+        <div class="chart-placeholder" id="chartContainer">
+            <canvas id="signalChart"></canvas>
+            <p id="chartMessage">
+                Your signal graph will appear here after processing.
+            </p>
+        </div>
+    </section>
+
+    <!-- PROCESSING PIPELINE -->
+    <section class="grid">
+        <div class="panel">
+            <h2>Signal processing pipeline</h2>
+            <ol>
+                <li>Facial video capture</li>
+                <li>Facial pixel signal extraction (planned)</li>
+                <li>Bandpass filter</li>
+                <li>Moving average smoothing</li>
+                <li>FFT heart-rate estimation</li>
+            </ol>
+
+            <p class="hint">
+                Webcam signal extraction is being developed. CSV analysis is available for testing.
+            </p>
+        </div>
+
+        <!-- REPORT -->
+        <div class="panel">
+            <h2>Session report</h2>
+            <p id="report">No analysis has been performed.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        Student prototype · Experimental only · Not intended for medical diagnosis
+    </footer>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/face_detection.js') }}"></script>
+</body>
+</html>
